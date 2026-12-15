@@ -1,0 +1,67 @@
+name: Swingers 24/7 Tee-Time Aggregator
+
+on:
+  schedule:
+    # Every 15 mins from 5:00 AM - 11:45 PM PST + once overnight at 2:30 AM PST
+    - cron: '*/15 0-7,13-23 * * *'
+    - cron: '30 10 * * *'
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Days ahead to scrape'
+        required: false
+        default: '7'
+
+concurrency:
+  group: swingers-tee-time-scrape
+  cancel-in-progress: false
+
+jobs:
+  scrape-socal-courses:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      TZ: America/Los_Angeles
+      PYTHONUNBUFFERED: "1"
+      SWINGERS_SYNC_SECRET: ${{ secrets.SWINGERS_SYNC_SECRET }}
+      SWINGERS_INGEST_URL: ${{ secrets.SWINGERS_INGEST_URL }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install Python packages
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Check Playwright version
+        id: pw-ver
+        run: |
+          echo "version=$(python -c 'import importlib.metadata; print(importlib.metadata.version("playwright"))')" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Chromium browser binary
+        uses: actions/cache@v4
+        id: pw-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-chromium-u24-${{ steps.pw-ver.outputs.version }}
+
+      - name: Install Chromium & Linux system libraries
+        run: |
+          if [ "${{ steps.pw-cache.outputs.cache-hit }}" != "true" ]; then
+            python -m playwright install --with-deps chromium
+          else
+            python -m playwright install-deps chromium
+          fi
+
+      - name: Run Swingers Aggregator & push live tee times
+        run: |
+          DAYS="${{ github.event.inputs.days || '7' }}"
+          python swingers_aggregator.py --days "$DAYS"
