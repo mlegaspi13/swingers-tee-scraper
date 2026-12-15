@@ -163,9 +163,14 @@ def make_slot(
 ) -> Dict[str, Any]:
     spots_clamped = max(1, min(4, int(spots)))
     holes_clean = 9 if int(holes) == 9 else 18
+    raw_cid = course.get("course_id", 1)
+    try:
+        cid_int = int(raw_cid)
+    except (ValueError, TypeError):
+        cid_int = int(course.get("_fallback_id", 1))
     return {
-        "course_id": course["course_id"],
-        "course_name": course["course_name"],
+        "course_id": cid_int,
+        "course_name": str(course["course_name"]),
         "miles_from_pico": float(course.get("miles_from_pico", 0.0)),
         "tee_date": tee_date,
         "tee_time": hhmm,
@@ -371,7 +376,7 @@ def scrape_kenna_course(
 # ---------------------------------------------------------------------------
 
 def discover_foreup_ids(session: requests.Session, course: Dict[str, Any]) -> Optional[Tuple[str, str, str]]:
-    cid = course["course_id"]
+    cid = str(course["course_id"])
     if cid in _FOREUP_DISCOVERY_CACHE:
         return _FOREUP_DISCOVERY_CACHE[cid]
 
@@ -845,6 +850,89 @@ def deduplicate_slots(slots: List[Dict[str, Any]], valid_dates: List[str]) -> Li
     return ordered
 
 
+def sync_course_ids_with_live_app(courses: List[Dict[str, Any]], app_origin: str = "https://theswingersgolf.com") -> None:
+    """
+    Best-effort startup sync: inspects public.courses on the live app (if reachable via
+    public anon REST) so every course_id matches the exact integer primary key in Supabase.
+    """
+    for idx, c in enumerate(courses, start=1):
+        c["_fallback_id"] = idx
+        if not isinstance(c.get("course_id"), int):
+            try:
+                c["course_id"] = int(c["course_id"])
+            except Exception:
+                c["course_id"] = idx
+
+    if requests is None:
+        return
+
+    try:
+        html_resp = requests.get(app_origin, headers={**DEFAULT_HEADERS, "Accept": "text/html"}, timeout=6)
+        if html_resp.status_code != 200:
+            return
+        scripts = re.findall(r'src=["\'](/assets/[^"\']+\.js)["\']', html_resp.text)
+        sb_url = ""
+        sb_key = ""
+        for s_path in scripts[:4]:
+            js_resp = requests.get(f"{app_origin.rstrip('/')}{s_path}", headers=DEFAULT_HEADERS, timeout=6)
+            if js_resp.status_code != 200:
+                continue
+            m_url = re.search(r"https://[a-z0-9]+\.supabase\.co", js_resp.text)
+            m_key = re.search(r"eyJ[A-Za-z0-9_-]{20,}\.eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}", js_resp.text)
+            if m_url and m_key:
+                sb_url = m_url.group(0)
+                sb_key = m_key.group(0)
+                break
+
+        if not (sb_url and sb_key):
+            return
+
+        c_resp = requests.get(
+            f"{sb_url}/rest/v1/courses?select=*",
+            headers={**DEFAULT_HEADERS, "apikey": sb_key, "Authorization": f"Bearer {sb_key}"},
+            timeout=6,
+        )
+        if c_resp.status_code != 200:
+            return
+        db_rows = c_resp.json()
+        if not isinstance(db_rows, list) or not db_rows:
+            return
+
+        # Check if public.courses uses integer IDs
+        int_rows = []
+        for r in db_rows:
+            rid = r.get("id") if r.get("id") is not None else r.get("course_id")
+            rname = r.get("name") or r.get("course_name") or ""
+            if isinstance(rid, int) and rname:
+                int_rows.append((rid, str(rname)))
+
+        if not int_rows:
+            return
+
+        matched = 0
+        for c in courses:
+            cname = c["course_name"].lower().strip()
+            best_id = None
+            best_score = 0
+            for rid, rname in int_rows:
+                if rname.lower().strip() == cname:
+                    best_id = rid
+                    best_score = 999
+                    break
+                sc = _name_match_score(c["course_name"], rname)
+                if sc > best_score:
+                    best_score = sc
+                    best_id = rid
+            if best_id is not None and best_score >= 2:
+                c["course_id"] = best_id
+                matched += 1
+
+        if matched:
+            print(f"[SYNC] Matched {matched}/{len(courses)} courses to live Supabase courses table IDs.", flush=True)
+    except Exception:
+        pass
+
+
 def push_to_swingers_webhook(
     slots: List[Dict[str, Any]],
     scanned_dates: List[str],
@@ -864,7 +952,7 @@ def push_to_swingers_webhook(
         "Content-Type": "application/json",
         "x-swingers-secret": sync_secret,
         "Authorization": f"Bearer {sync_secret}",
-        "User-Agent": "SwingersAggregator/2.0",
+        "User-Agent": "SwingersAggregator/2.1",
     }
 
     total = len(slots)
@@ -872,41 +960,68 @@ def push_to_swingers_webhook(
         print("[WARN] 0 tee times scraped; skipping webhook POST so existing live data is preserved.", flush=True)
         return True
 
-    chunks = [slots[i : i + BATCH_SIZE] for i in range(0, total, BATCH_SIZE)]
-    print(f"[PUSH] Sending {total} live tee times across {len(chunks)} batch(es) to {ingest_url} ...", flush=True)
-
-    for idx, chunk in enumerate(chunks):
-        payload = {
+    def post_batch(chunk: List[Dict[str, Any]], is_first_batch: bool) -> Tuple[bool, int, str]:
+        payload: Dict[str, Any] = {
             "tee_times": chunk,
-            "replace_all": bool(replace_all and idx == 0),
-            "replace_dates": scanned_dates if idx == 0 else [],
+            "replace_all": bool(replace_all and is_first_batch),
         }
+        if is_first_batch and scanned_dates:
+            payload["replace_dates"] = scanned_dates
 
-        sent = False
+        last_status = 0
+        last_text = ""
         for attempt in range(1, 4):
             try:
                 resp = requests.post(ingest_url, headers=headers, json=payload, timeout=45)
+                last_status = resp.status_code
+                last_text = resp.text
                 if 200 <= resp.status_code < 300:
-                    print(
-                        f"  -> Batch {idx + 1}/{len(chunks)} OK (HTTP {resp.status_code}, {len(chunk)} rows)",
-                        flush=True,
-                    )
-                    sent = True
-                    break
-                else:
-                    body_preview = resp.text[:240].replace("\n", " ")
-                    print(
-                        f"  -> Batch {idx + 1} attempt {attempt} HTTP {resp.status_code}: {body_preview}",
-                        file=sys.stderr,
-                        flush=True,
-                    )
+                    return True, resp.status_code, resp.text
+                # Don't retry 3x if it's a deterministic FK constraint error we can auto-filter
+                if "foreign key" in resp.text.lower() or "23503" in resp.text:
+                    return False, resp.status_code, resp.text
             except Exception as exc:
-                print(f"  -> Batch {idx + 1} attempt {attempt} error: {exc}", file=sys.stderr, flush=True)
-
+                last_text = str(exc)
             time.sleep(2 * attempt)
+        return False, last_status, last_text
 
-        if not sent:
-            return False
+    chunks = [slots[i : i + BATCH_SIZE] for i in range(0, total, BATCH_SIZE)]
+    print(f"[PUSH] Sending {total} live tee times across {len(chunks)} batch(es) to {ingest_url} ...", flush=True)
+
+    first_batch_cleared = False
+    for idx, chunk in enumerate(chunks):
+        ok, status, err_body = post_batch(chunk, is_first_batch=(not first_batch_cleared))
+        if ok:
+            first_batch_cleared = True
+            print(
+                f"  -> Batch {idx + 1}/{len(chunks)} OK (HTTP {status}, {len(chunk)} rows)",
+                flush=True,
+            )
+            continue
+
+        body_preview = (err_body or "")[:300].replace("\n", " ")
+        print(f"  -> Batch {idx + 1} HTTP {status}: {body_preview}", file=sys.stderr, flush=True)
+
+        # If a single unseeded course_id triggered a foreign-key error, push per-course so all valid courses succeed
+        if "foreign key" in (err_body or "").lower() or "23503" in (err_body or ""):
+            print("  -> Detected unseeded course_id foreign-key constraint; retrying per course...", flush=True)
+            by_course: Dict[int, List[Dict[str, Any]]] = {}
+            for row in chunk:
+                by_course.setdefault(int(row["course_id"]), []).append(row)
+
+            recovered = 0
+            for cid, c_rows in by_course.items():
+                c_ok, _, _ = post_batch(c_rows, is_first_batch=(not first_batch_cleared))
+                if c_ok:
+                    first_batch_cleared = True
+                    recovered += len(c_rows)
+                else:
+                    print(f"     [SKIP] course_id={cid} ({c_rows[0]['course_name']}) not in DB courses table yet.", flush=True)
+            if recovered > 0:
+                print(f"  -> Batch {idx + 1} recovered {recovered}/{len(chunk)} rows!", flush=True)
+                continue
+
+        return False
 
     return True
 
@@ -927,12 +1042,19 @@ def run_once(args: argparse.Namespace) -> int:
     with config_path.open("r", encoding="utf-8") as f:
         courses: List[Dict[str, Any]] = json.load(f)
 
+    sync_course_ids_with_live_app(courses)
+
     if args.only:
         filters = [tok.strip().lower() for tok in args.only.split(",") if tok.strip()]
         courses = [
             c
             for c in courses
-            if any(f in c["course_id"].lower() or f in c["course_name"].lower() for f in filters)
+            if any(
+                f == str(c.get("course_id", "")).lower()
+                or f in str(c.get("slug", "")).lower()
+                or f in c["course_name"].lower()
+                for f in filters
+            )
         ]
 
     if args.engines:

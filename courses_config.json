@@ -1,6 +1,7 @@
 [
   {
-    "course_id": "pico-rivera-muni",
+    "course_id": 1,
+    "slug": "pico-rivera-muni",
     "course_name": "Pico Rivera Municipal Golf Club",
     "city": "Pico Rivera",
     "lat": 33.9965,
@@ -12,7 +13,8 @@
     "miles_from_pico": 1.5
   },
   {
-    "course_id": "montebello",
+    "course_id": 2,
+    "slug": "montebello",
     "course_name": "Montebello Golf Course",
     "city": "Montebello",
     "lat": 34.0289,
@@ -24,7 +26,8 @@
     "miles_from_pico": 3.4
   },
   {
-    "course_id": "rio-hondo",
+    "course_id": 3,
+    "slug": "rio-hondo",
     "course_name": "Rio Hondo Golf Club",
     "city": "Downey",
     "lat": 33.9515,
@@ -35,7 +38,8 @@
     "miles_from_pico": 3.8
   },
   {
-    "course_id": "whittier-narrows",
+    "course_id": 4,
+    "slug": "whittier-narrows",
     "course_name": "Whittier Narrows Golf Course",
     "city": "Rosemead",
     "lat": 34.0396,
@@ -47,7 +51,8 @@
     "miles_from_pico": 4.3
   },
   {
-    "course_id": "los-amigos",
+    "course_id": 5,
+    "slug": "los-amigos",
     "course_name": "Los Amigos Golf Course",
     "city": "Downey",
     "lat": 33.9277,
@@ -59,7 +64,8 @@
     "miles_from_pico": 4.4
   },
   {
-    "course_id": "monterey-park",
+    "course_id": 6,
+    "slug": "monterey-park",
     "course_name": "Monterey Park Golf Club",
     "city": "Monterey Park",
     "lat": 34.0472,
@@ -71,7 +77,8 @@
     "miles_from_pico": 5.0
   },
   {
-    "course_id": "alhambra",
+    "course_id": 7,
+    "slug": "alhambra",
     "course_name": "Alhambra Golf Course",
     "city": "Alhambra",
     "lat": 34.0847,
@@ -83,7 +90,8 @@
     "miles_from_pico": 7.1
   },
   {
-    "course_id": "la-mirada",
+    "course_id": 8,
+    "slug": "la-mirada",
     "course_name": "La Mirada Golf Course",
     "city": "La Mirada",
     "lat": 33.9084,
@@ -95,7 +103,8 @@
     "miles_from_pico": 7.5
   },
   {
-    "course_id": "arroyo-seco",
+    "course_id": 9,
+    "slug": "arroyo-seco",
     "course_name": "Arroyo Seco Golf Course",
     "city": "South Pasadena",
     "lat": 34.1082,
@@ -106,7 +115,8 @@
     "miles_from_pico": 9.5
   },
   {
-    "course_id": "lakewood",
+    "course_id": 10,
+    "slug": "lakewood",
     "course_name": "Lakewood Country Club",
     "city": "Lakewood",
     "lat": 33.8485,
@@ -118,7 +128,8 @@
     "miles_from_pico": 9.8
   },
   {
-    "course_id": "industry-hills-ike",
+    "course_id": 11,
+    "slug": "industry-hills-ike",
     "course_name": "Industry Hills Golf Club (The Ike)",
     "city": "City of Industry",
     "lat": 34.0229,
@@ -129,7 +140,8 @@
     "miles_from_pico": 9.8
   },
   {
-    "course_id": "westridge",
+    "course_id": 12,
+    "slug": "westridge",
     "course_name": "Westridge Golf Club",
     "city": "La Habra",
     "lat": 33.9372,
@@ -140,7 +152,8 @@
     "miles_from_pico": 9.9
   },
   {
-    "course_id": "industry-hills-babe",
+    "course_id": 13,
+    "slug": "industry-hills-babe",
     "course_name": "Industry Hills Golf Club (The Babe)",
     "city": "City of Industry",
     "lat": 34.0235,
@@ -151,7 +164,8 @@
     "miles_from_pico": 9.9
   },
   {
-    "course_id": "arcadia-par-3",
+    "course_id": 14,
+    "slug": "arcadia-par-3",
     "course_name": "Arcadia Par 3 Golf Course",
     "city": "Arcadia",
     "lat": 34.119,
@@ -163,7 +177,8 @@
     "miles_from_pico": 10.1
   },
   {
-    "course_id": "heartwell-park",
+    "course_id": 15,
+    "slug": "heartwell-park",
     "course_name": "Heartwell Park Golf Course",
     "city": "Long Beach",
     "lat": 33.8294,
@@ -175,7 +190,8 @@
     "miles_from_pico": 10.6
   },
   {
-    "course_id": "santa-anita",
+    "course_id": 16,
+    "slug": "santa-anita",
     "course_name": "Santa Anita Golf Course",
     "city": "Arcadia",
     "lat": 34.1328,
@@ -187,7 +203,8 @@
     "miles_from_pico": 10.7
   },
   {
-    "course_id": "coyote-hills",
+    "course_id": 17,
+    "slug": "coyote-hills",
     "course_name": "Coyote Hills Golf Course",
     "city": "Fullerton",
     "lat": 33.9034,
@@ -199,7 +216,8 @@
     "miles_from_pico": 11.4
   },
   {
-    "course_id": "fullerton",
+    "course_id": 18,
+    "slug": "fullerton",
     "course_name": "Fullerton Golf Course",
     "city": "Fullerton",
     "lat": 33.8964,
@@ -211,7 +229,8 @@
     "miles_from_pico": 11.5
   },
   {
-    "course_id": "skylinks",
+    "course_id": 19,
+    "slug": "skylinks",
     "course_name": "Skylinks at Long Beach",
     "city": "Long Beach",
     "lat": 33.8136,
@@ -223,7 +242,8 @@
     "miles_from_pico": 11.9
   },
   {
-    "course_id": "brea-creek",
+    "course_id": 20,
+    "slug": "brea-creek",
     "course_name": "Brea Creek Golf Course",
     "city": "Brea",
     "lat": 33.9182,
@@ -235,20 +255,21 @@
     "miles_from_pico": 11.9
   },
   {
-    "course_id": "el-dorado-park",
+    "course_id": 21,
+    "slug": "el-dorado-park",
     "course_name": "El Dorado Park Golf Course",
     "city": "Long Beach",
     "lat": 33.8058,
     "lon": -118.0906,
     "engine": "kenna",
     "alias": "american-golf-long-beach-public",
-    "facility_id": 936,
-    "booking_url": "https://american-golf-long-beach-public.book.teeitup.com/?course=936",
+    "booking_url": "https://american-golf-long-beach-public.book.teeitup.com/",
     "default_holes": 18,
     "miles_from_pico": 12.3
   },
   {
-    "course_id": "royal-vista",
+    "course_id": 22,
+    "slug": "royal-vista",
     "course_name": "Royal Vista Golf Club",
     "city": "Walnut",
     "lat": 33.9912,
@@ -260,7 +281,8 @@
     "miles_from_pico": 12.3
   },
   {
-    "course_id": "dad-miller",
+    "course_id": 23,
+    "slug": "dad-miller",
     "course_name": "Dad Miller Golf Course",
     "city": "Anaheim",
     "lat": 33.8358,
@@ -272,7 +294,8 @@
     "miles_from_pico": 12.3
   },
   {
-    "course_id": "maggie-hathaway",
+    "course_id": 24,
+    "slug": "maggie-hathaway",
     "course_name": "Maggie Hathaway Golf Course",
     "city": "Los Angeles",
     "lat": 33.9472,
@@ -284,7 +307,8 @@
     "miles_from_pico": 12.4
   },
   {
-    "course_id": "navy-destroyer",
+    "course_id": 25,
+    "slug": "navy-destroyer",
     "course_name": "Navy Golf Course (Destroyer 18)",
     "city": "Cypress",
     "lat": 33.803,
@@ -295,7 +319,8 @@
     "miles_from_pico": 12.6
   },
   {
-    "course_id": "eaton-canyon",
+    "course_id": 26,
+    "slug": "eaton-canyon",
     "course_name": "Eaton Canyon Golf Course",
     "city": "Pasadena",
     "lat": 34.1704,
@@ -307,7 +332,8 @@
     "miles_from_pico": 13.0
   },
   {
-    "course_id": "chester-washington",
+    "course_id": 27,
+    "slug": "chester-washington",
     "course_name": "Chester Washington Golf Course",
     "city": "Los Angeles",
     "lat": 33.9219,
@@ -319,7 +345,8 @@
     "miles_from_pico": 13.1
   },
   {
-    "course_id": "brookside-koiner",
+    "course_id": 28,
+    "slug": "brookside-koiner",
     "course_name": "Brookside Golf Club (C.W. Koiner #1)",
     "city": "Pasadena",
     "lat": 34.1656,
@@ -331,7 +358,8 @@
     "miles_from_pico": 13.2
   },
   {
-    "course_id": "brookside-nay",
+    "course_id": 29,
+    "slug": "brookside-nay",
     "course_name": "Brookside Golf Club (E.O. Nay #2)",
     "city": "Pasadena",
     "lat": 34.1661,
@@ -343,7 +371,8 @@
     "miles_from_pico": 13.2
   },
   {
-    "course_id": "birch-hills",
+    "course_id": 30,
+    "slug": "birch-hills",
     "course_name": "Birch Hills Golf Course",
     "city": "Brea",
     "lat": 33.9175,
@@ -355,7 +384,8 @@
     "miles_from_pico": 13.3
   },
   {
-    "course_id": "scholl-canyon",
+    "course_id": 31,
+    "slug": "scholl-canyon",
     "course_name": "Scholl Canyon Golf & Tennis Club",
     "city": "Glendale",
     "lat": 34.1573,
@@ -367,7 +397,8 @@
     "miles_from_pico": 13.4
   },
   {
-    "course_id": "victoria",
+    "course_id": 32,
+    "slug": "victoria",
     "course_name": "Victoria Golf Course",
     "city": "Carson",
     "lat": 33.858,
@@ -379,7 +410,8 @@
     "miles_from_pico": 13.7
   },
   {
-    "course_id": "bixby-village",
+    "course_id": 33,
+    "slug": "bixby-village",
     "course_name": "Bixby Village Golf Course",
     "city": "Long Beach",
     "lat": 33.7824,
@@ -391,7 +423,8 @@
     "miles_from_pico": 13.9
   },
   {
-    "course_id": "altadena",
+    "course_id": 34,
+    "slug": "altadena",
     "course_name": "Altadena Golf Course",
     "city": "Altadena",
     "lat": 34.1843,
@@ -403,7 +436,8 @@
     "miles_from_pico": 14.0
   },
   {
-    "course_id": "recreation-park-18",
+    "course_id": 35,
+    "slug": "recreation-park-18",
     "course_name": "Recreation Park Golf Course 18",
     "city": "Long Beach",
     "lat": 33.7782,
@@ -415,7 +449,8 @@
     "miles_from_pico": 14.3
   },
   {
-    "course_id": "recreation-park-9",
+    "course_id": 36,
+    "slug": "recreation-park-9",
     "course_name": "Recreation Park Golf Course 9",
     "city": "Long Beach",
     "lat": 33.7745,
@@ -427,7 +462,8 @@
     "miles_from_pico": 14.6
   },
   {
-    "course_id": "azusa-greens",
+    "course_id": 37,
+    "slug": "azusa-greens",
     "course_name": "Azusa Greens Country Club",
     "city": "Azusa",
     "lat": 34.1394,
@@ -439,7 +475,8 @@
     "miles_from_pico": 14.8
   },
   {
-    "course_id": "wilson-harding",
+    "course_id": 38,
+    "slug": "wilson-harding",
     "course_name": "Wilson & Harding Golf Courses",
     "city": "Los Angeles",
     "lat": 34.1391,
@@ -450,7 +487,8 @@
     "miles_from_pico": 15.3
   },
   {
-    "course_id": "alondra-park",
+    "course_id": 39,
+    "slug": "alondra-park",
     "course_name": "Alondra Park Golf Course",
     "city": "Lawndale",
     "lat": 33.8842,
@@ -462,7 +500,8 @@
     "miles_from_pico": 15.4
   },
   {
-    "course_id": "diamond-bar",
+    "course_id": 40,
+    "slug": "diamond-bar",
     "course_name": "Diamond Bar Golf Course",
     "city": "Diamond Bar",
     "lat": 34.0018,
@@ -474,7 +513,8 @@
     "miles_from_pico": 16.0
   },
   {
-    "course_id": "black-gold",
+    "course_id": 41,
+    "slug": "black-gold",
     "course_name": "Black Gold Golf Club",
     "city": "Yorba Linda",
     "lat": 33.9038,
@@ -486,7 +526,8 @@
     "miles_from_pico": 17.8
   },
   {
-    "course_id": "meadowlark",
+    "course_id": 42,
+    "slug": "meadowlark",
     "course_name": "Meadowlark Golf Club",
     "city": "Huntington Beach",
     "lat": 33.7192,
@@ -498,18 +539,8 @@
     "miles_from_pico": 18.5
   },
   {
-    "course_id": "rancho-park",
-    "course_name": "Rancho Park Golf Course",
-    "city": "Los Angeles",
-    "lat": 34.0436,
-    "lon": -118.4148,
-    "engine": "playwright",
-    "booking_url": "https://golf.lacity.gov/",
-    "default_holes": 18,
-    "miles_from_pico": 18.7
-  },
-  {
-    "course_id": "san-dimas-canyon",
+    "course_id": 43,
+    "slug": "san-dimas-canyon",
     "course_name": "San Dimas Canyon Golf Course",
     "city": "San Dimas",
     "lat": 34.1322,
@@ -521,7 +552,8 @@
     "miles_from_pico": 19.7
   },
   {
-    "course_id": "mountain-meadows",
+    "course_id": 44,
+    "slug": "mountain-meadows",
     "course_name": "Mountain Meadows Golf Course",
     "city": "Pomona",
     "lat": 34.0882,
@@ -533,7 +565,8 @@
     "miles_from_pico": 19.8
   },
   {
-    "course_id": "david-l-baker",
+    "course_id": 45,
+    "slug": "david-l-baker",
     "course_name": "David L. Baker Golf Course",
     "city": "Fountain Valley",
     "lat": 33.7259,
@@ -545,7 +578,8 @@
     "miles_from_pico": 19.9
   },
   {
-    "course_id": "mile-square",
+    "course_id": 46,
+    "slug": "mile-square",
     "course_name": "Mile Square Golf Course",
     "city": "Fountain Valley",
     "lat": 33.7248,
@@ -556,7 +590,8 @@
     "miles_from_pico": 19.9
   },
   {
-    "course_id": "anaheim-hills",
+    "course_id": 47,
+    "slug": "anaheim-hills",
     "course_name": "Anaheim Hills Golf Course",
     "city": "Anaheim",
     "lat": 33.8421,
@@ -568,7 +603,8 @@
     "miles_from_pico": 20.9
   },
   {
-    "course_id": "los-serranos",
+    "course_id": 48,
+    "slug": "los-serranos",
     "course_name": "Los Serranos Country Club",
     "city": "Chino Hills",
     "lat": 33.9631,
@@ -579,7 +615,8 @@
     "miles_from_pico": 22.5
   },
   {
-    "course_id": "marshall-canyon",
+    "course_id": 49,
+    "slug": "marshall-canyon",
     "course_name": "Marshall Canyon Golf Course",
     "city": "La Verne",
     "lat": 34.1422,
@@ -591,7 +628,8 @@
     "miles_from_pico": 22.6
   },
   {
-    "course_id": "los-verdes",
+    "course_id": 50,
+    "slug": "los-verdes",
     "course_name": "Los Verdes Golf Course",
     "city": "Rancho Palos Verdes",
     "lat": 33.7571,
@@ -603,7 +641,8 @@
     "miles_from_pico": 23.2
   },
   {
-    "course_id": "costa-mesa-cc",
+    "course_id": 51,
+    "slug": "costa-mesa-cc",
     "course_name": "Costa Mesa Country Club",
     "city": "Costa Mesa",
     "lat": 33.6749,
@@ -614,7 +653,8 @@
     "miles_from_pico": 23.2
   },
   {
-    "course_id": "green-river",
+    "course_id": 52,
+    "slug": "green-river",
     "course_name": "Green River Golf Club",
     "city": "Corona",
     "lat": 33.8819,
@@ -625,7 +665,8 @@
     "miles_from_pico": 26.7
   },
   {
-    "course_id": "oak-quarry",
+    "course_id": 53,
+    "slug": "oak-quarry",
     "course_name": "Oak Quarry Golf Club",
     "city": "Riverside",
     "lat": 34.0094,
